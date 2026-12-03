@@ -366,6 +366,36 @@ body::before{background:linear-gradient(90deg,#66b88f,#3a8a66)!important}
   .dock .seg button,.dock .tog,.dock .icon-btn,.dock .btn.primary{min-width:0;padding:5px 1px;font-size:.66rem;letter-spacing:-.04em}
 }
 .wrap{padding-bottom:150px}
+/* しくみの図 */
+button.privacy{cursor:pointer;font-family:inherit;border:0}
+.how-more{margin-left:6px;padding:2px 8px;border-radius:6px;background:var(--accent);color:#fff;font-size:.74rem}
+.how-link{display:inline-block;margin-left:6px;border:0;background:none;padding:0;color:#2f6b4f;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sheet.glass{background:#fff!important}
+.sheet.how{max-width:620px;overflow:auto;gap:12px}
+.sheet.how h2{font-family:var(--display);font-size:1.1rem;margin:0}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.how-step{display:flex;gap:12px;padding:12px;border-radius:14px;background:#f4f9f6;border:1px solid #dcebe3}
+.how-num{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#66b88f,#3a8a66);color:#fff;font-weight:800}
+.how-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.how-body strong{font-size:.98rem;line-height:1.45}
+.how-body p{margin:0;font-size:.84rem;color:var(--ink-2);line-height:1.65}
+.how-flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.how-box{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 10px;border-radius:12px;background:#fff;border:1.5px solid #cfe3d8;text-align:center;font-size:.76rem;font-weight:700;line-height:1.35;min-width:92px}
+.how-box.me{border-color:#3a8a66;background:#eaf5ef;color:#24563f}
+.how-box.wide{flex-direction:row;gap:8px}
+.how-box.off{opacity:.55;border-style:dashed}
+.how-chips{display:flex;align-items:center;gap:3px;color:#3a8a66}
+.how-chips i{font-style:normal;padding:3px 7px;border-radius:7px;background:#fff;border:1px solid #bcd9c9;color:#24563f}
+.hi{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hi .hx{stroke:#d1453b;stroke-width:2.2}
+.how-arrow{flex:1;min-width:70px;position:relative;text-align:center;font-size:.7rem;font-weight:700;color:#3a8a66;padding-bottom:10px}
+.how-arrow::after{content:"";position:absolute;left:4px;right:10px;bottom:4px;height:2px;background:currentColor}
+.how-arrow::before{content:"";position:absolute;right:4px;bottom:0;border:5px solid transparent;border-left:8px solid currentColor;border-right:0}
+.how-arrow.no{color:#d1453b}
+.how-arrow.no::after{background:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 10px)}
+.how-arrow.no span::before{content:"✕ ";font-size:.9rem}
+.how-note{margin:0;padding-left:1.2em;font-size:.8rem;color:var(--ink-2);line-height:1.7}
+@media (max-width:600px){.privacy{flex-wrap:wrap}.how-box{min-width:80px;font-size:.7rem}.how-box.wide{flex-basis:100%}.how-arrow{min-width:56px}.how-arrow span{white-space:nowrap}}
 /* 色の見本（黄色＝自動、ピンク＝自分で追加、点線＝外した） */
 .legend{display:inline-flex;flex-wrap:wrap;gap:4px 14px;align-items:center;color:var(--ink-2)!important;font-weight:700}
 .legend .lg{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
@@ -433,7 +463,7 @@ body.cam-first.has-docs .shoot .shoot-txt span{display:none!important}
         <p class="sub">書類の個人情報を、スマホやパソコンの中で黒くぬりつぶします</p>
       </div>
     </div>
-    <span class="privacy glass"><span class="dot"></span>AIには送りません・この端末の中だけで処理</span>
+    <button type="button" class="privacy glass how-open"><span class="dot"></span>AIには送りません・この端末の中だけで処理<span class="how-more">しくみ ›</span></button>
   </header>
 
   <details class="haifu-notice" role="note">
@@ -442,7 +472,7 @@ body.cam-first.has-docs .shoot .shoot-txt span{display:none!important}
       <li><b>黒塗りの結果は、必ずご自身の目で確認してください。</b>自動で見つけられない個人情報もあります。消し忘れがあれば、手で囲んで追加してください。</li>
       <li><b>手書きの文字は読み取りの精度が下がります。</b>手書きのメモや記入欄は、自動では見つけられないことが多いので、手で黒塗りしてください。</li>
       <li><b>写真で取り込むときは、明るい場所で、書類をまっすぐ撮ってください。</b>ぼやけ・影・斜めの写真、小さい文字、かすれた印刷も、読み取りの精度が下がります。</li>
-      <li><b>書類はインターネットに送られません。</b>読み取りと黒塗りは、お使いのスマホやパソコンの中だけで行います。ただし、最初に開くときに、文字を読み取るための部品をダウンロードするため、通信が必要です。</li>
+      <li><b>書類はインターネットに送られません。</b>読み取りと黒塗りは、お使いのスマホやパソコンの中だけで行います。ただし、最初に開くときに、文字を読み取るための部品をダウンロードするため、通信が必要です。<button type="button" class="how-link how-open">しくみを図で見る ›</button></li>
       <li><b>元のファイルは変わりません。</b>黒塗りしたものは、新しいファイルとして保存されます。</li>
       <li><b>保存したファイルや元の書類の取り扱いは、事業所のルールに従ってください。</b>AIに書類を入れてよいかどうかも、事業所の方針をご確認ください。</li>
       <li>個人が作成し、無料・無保証で公開しているアプリです。ご利用によって生じた不利益について、作成者は責任を負いかねます。</li>
@@ -552,6 +582,52 @@ body.cam-first.has-docs .shoot .shoot-txt span{display:none!important}
   <button class="btn primary" id="saveDock" title="保存"><svg class="i"><use href="#i-save"/></svg><span class="lbl">保存</span><span class="count-pill"><span class="count" id="total">0</span>か所</span></button>
   </div>
 </nav>
+<div class="sheet-bg" id="howBg" hidden>
+  <section class="sheet glass how" role="dialog" aria-modal="true" aria-labelledby="howTitle">
+    <div class="sheet-head">
+      <h2 id="howTitle">書類がどこにも送られない しくみ</h2>
+      <button class="icon-btn" id="howClose" aria-label="閉じる"><svg class="i"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="how-step">
+      <div class="how-num">1</div>
+      <div class="how-body">
+        <strong>URLを開くと、アプリがあなたの端末に届きます</strong>
+        <div class="how-flow">
+          <div class="how-box"><svg class="hi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3C9.5 5.7 8.2 8.7 8.2 12s1.3 6.3 3.8 9"/></svg><span>くろぬりの<br>サイト</span></div>
+          <div class="how-arrow"><span>アプリを受け取る</span></div>
+          <div class="how-box me"><svg class="hi" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M10 18.5h4"/></svg><span>あなたの<br>スマホ・パソコン</span></div>
+        </div>
+        <p>URLは「アプリを受け取りに行く住所」です。届くのはアプリだけで、書類は送りません。</p>
+      </div>
+    </div>
+    <div class="how-step">
+      <div class="how-num">2</div>
+      <div class="how-body">
+        <strong>書類は、端末の中だけで処理します</strong>
+        <div class="how-flow">
+          <div class="how-box me wide"><svg class="hi" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M10 18.5h4"/></svg><span class="how-chips"><i>読み取り</i>›<i>黒塗り</i>›<i>保存</i></span></div>
+          <div class="how-arrow no"><span>送りません</span></div>
+          <div class="how-box off"><svg class="hi" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .6-8A6 6 0 0 0 6.2 9.3 4.4 4.4 0 0 0 7 18z"/></svg><span>AI・<br>インターネット</span></div>
+        </div>
+        <p>文字の読み取りも黒塗りも、端末の中の計算で終わります。AIやサーバーに書類を渡す仕組みは入っていません。</p>
+      </div>
+    </div>
+    <div class="how-step">
+      <div class="how-num">3</div>
+      <div class="how-body">
+        <strong>1回使ったあとは、ネットを切っても使えます</strong>
+        <div class="how-flow"><div class="how-box me"><svg class="hi" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/><path d="M3 3l18 18" class="hx"/></svg><span>Wi-Fiオフ・<br>機内モードでもOK</span></div></div>
+        <p>本を買って帰れば、本屋さんが閉まっていても読めるのと同じです。</p>
+      </div>
+    </div>
+    <ul class="how-note">
+      <li>ページを閉じたり再読み込みしたりすると、アプリをもう一度受け取るため、通信が必要です。</li>
+      <li>文字を読み取る部品は、最初に書類を入れたときに届きます。ネットを切るのは、1回黒塗りしてからにしてください。</li>
+      <li>保存するときに、自分でLINE・メール・AIのアプリなどを選ぶと、そこへ送られます。</li>
+    </ul>
+    <button class="btn primary block" id="howOk">わかりました</button>
+  </section>
+</div>
 <div class="sheet-bg" id="sheetBg" hidden>
   <section class="sheet glass" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <div class="sheet-head">
@@ -2248,7 +2324,7 @@ $('#sheetCopy').addEventListener('click', async () => {
 });
 
 /* ---------- version & auto-update ---------- */
-const APP_VERSION = '2.0.1';
+const APP_VERSION = '2.0.2';
 const APP_DATE = '2026年12月3日';
 $('#ver').textContent = `くろぬり（配布版） バージョン ${APP_VERSION}（${APP_DATE}更新）`;
 function newer(a, b){ const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++){ if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; }
@@ -2311,6 +2387,15 @@ if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.clo
     });
   });
   addEventListener('scroll', hide, { passive:true, capture:true });
+}
+/* しくみの図を開く／閉じる */
+{
+  const bg = $('#howBg');
+  const close = () => { bg.hidden = true; };
+  document.querySelectorAll('.how-open').forEach(b => b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); bg.hidden = false; }));
+  $('#howClose').addEventListener('click', close); $('#howOk').addEventListener('click', close);
+  bg.addEventListener('click', e => { if (e.target === bg) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bg.hidden) close(); });
 }
 renderCats(); setMode('review'); updateCounts();
 
