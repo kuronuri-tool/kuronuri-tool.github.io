@@ -357,6 +357,11 @@ body::before{background:linear-gradient(90deg,#66b88f,#3a8a66)!important}
   .dock .seg button,.dock .tog,.dock .icon-btn,.dock .btn.primary{min-width:0;padding:5px 1px;font-size:.66rem;letter-spacing:-.04em}
 }
 .wrap{padding-bottom:150px}
+/* パソコン：黄色い枠にマウスをのせると「クリックで外す」を出す */
+.bx-tip{position:fixed;z-index:30;pointer-events:none;padding:5px 10px;border-radius:8px;background:#1c1c1c;color:#fff;font-size:.8rem;font-weight:700;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.2);transform:translateY(-100%)}
+.bx-tip::after{content:"";position:absolute;left:12px;bottom:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#1c1c1c}
+.bx-tip.add{background:#3a8a66}.bx-tip.add::after{border-top-color:#3a8a66}
+@media (hover:hover){.page:not(.draw):not(.final) .bx.on:hover{stroke-width:4;filter:brightness(.92)}.page:not(.draw):not(.final) .bx.off:hover{stroke:#3a8a66;stroke-width:2.5}}
 /* ===== 書類を追加：3つを同じ大きさで並べる ===== */
 body.cam-first .shoot{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px}
 .shoot-sub{display:contents}
@@ -704,12 +709,17 @@ const HEADER_WORDS = '続柄|同別居|同居|別居|家族構成図|家族構�
 const ANY_LABEL = new RegExp(LABELS.map(l => l.re).join('|') + '|生年月日|性別|年齢|要介護|認定|作成日|作成年月日|事業所|電話|住所|' + HEADER_WORDS, 'g');
 const LEAD_LABEL = new RegExp(`^(?:${ANY_LABEL.source})+[ :：]*`);
 const HEADER_ONLY = new RegExp(`^(?:${HEADER_WORDS}|${LABELS.map(l => l.re).join('|')}|生年月日|氏名|住所|電話)$`);
+// 配布版：名前や事業所名の値にはならない言葉（表の見出しや、文に出てくる言葉）
+const NOT_NAME_WORDS = /部分|心配|希望|場合|排泄|排せつ|食事|入浴|生活|介護|支援|援助|介助|見守り|関わり|状態|状況|目標|課題|内容|種別|頻度|期間|複数|全員|それぞれ|自分|本人|家族|利用者/;
+const VALUE_HEADER = /^(?:サービス種別|サービス内容|サービス|種別|頻度|期間|援助内容|長期目標|短期目標|目標|担当者|※[0-9０-９]?)/;
 // a whole table cell that looks like a person's name
 function nameCell(t){
   const c = t.replace(/[\s\u3000]/g, '').replace(/[様殿]$/, '');
   if (c.length < 2 || c.length > 12) return false;
   if (!new RegExp(`^[${KANJI}${KATA}${HIRA}・]+$`).test(c)) return false;
   if (HEADER_ONLY.test(c)) return false;
+  // 配布版：文の一部（排泄の部分が・複数の家族）は名前ではない
+  if (new RegExp(`[${KANJI}${KATA}][のがをはにでへ][${KANJI}]`).test(c) || NOT_NAME_WORDS.test(c)) return false;
   ANY_LABEL.lastIndex = 0; if (ANY_LABEL.test(c)) return false;
   if (new RegExp(`^(?:${KIN}|本人|父|母|祖父|祖母|なし|無|有|あり|同居|別居)$`).test(c)) return false;
   return true;
@@ -759,10 +769,11 @@ function cutValue(kind, s){
     const core = t.replace(/\s/g, '');
     if (core.length < 2 || core.length > 20) return 0;
     if (!new RegExp(`^[${KANJI}${KATA}${HIRA}A-Za-z・\\s]+$`).test(t)) return 0;
-    if (HEADER_ONLY.test(core)) return 0;
+    if (HEADER_ONLY.test(core) || VALUE_HEADER.test(core) || NOT_NAME_WORDS.test(core)) return 0;
     return t.length;
   }
   t = t.replace(/[\s:：、,]+$/, '');
+  if (VALUE_HEADER.test(t.replace(/\s/g, ''))) return 0; // 配布版：隣の見出し（サービス種別など）を値と見なさない
   const digits = (t.match(/\d/g) || []).length;
   if (kind === 'digits1' && digits < 1) return 0;
   if (kind === 'digits4' && digits < 4) return 0;
@@ -822,6 +833,8 @@ const PATTERNS = [
     fix:(s, a, b) => {
       const m = s.slice(a, b).match(new RegExp(`^(.*?)(?:デイサービスセンター|デイサービス|デイケア|ショートステイ|特別養護老人ホーム|特養|介護老人保健施設|老人保健施設|老健|グループホーム|有料老人ホーム|老人ホーム|サービス付き高齢者向け住宅|サ高住|ケアハウス|小規模多機能型居宅介護|小規模多機能|看護小規模多機能|訪問介護事業所|訪問介護|訪問看護ステーション|訪問看護|訪問入浴|ヘルパーステーション|居宅介護支援事業所|地域包括支援センター|包括支援センター|介護センター|福祉センター|ケアセンター|ケアプランセンター|事業所|苑|の里|の郷|の家|荘)$`)); if (!m) return null;
       let pre = m[1]; const a0 = a;
+      // 配布版：「複数の家族」「里帰り」のように、短い語尾のすぐ後ろに漢字が続くときは事業所名ではない
+      if (/(?:の家|の里|の郷|苑|荘)$/.test(s.slice(a, b)) && new RegExp(`^[${KANJI}]`).test(s.slice(b, b + 1))) return null;
       // drop words before the last particle (週2回のデイサービス → nothing left); a particle follows a non-hiragana char, so かえで keeps its で
       const pm = [...pre.matchAll(/(?<=[^\u3041-\u3096])[をがはにでとへも]|[、。・]/g)].pop();
       if (pm){ const tail = pre.slice(pm.index + pm[0].length); a += pre.length - tail.length; pre = tail; }
@@ -2203,7 +2216,7 @@ $('#sheetCopy').addEventListener('click', async () => {
 });
 
 /* ---------- version & auto-update ---------- */
-const APP_VERSION = '1.9.8';
+const APP_VERSION = '1.9.9';
 const APP_DATE = '2026年12月3日';
 $('#ver').textContent = `くろぬり（配布版） バージョン ${APP_VERSION}（${APP_DATE}更新）`;
 function newer(a, b){ const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++){ if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; }
@@ -2237,6 +2250,36 @@ setInterval(checkUpdate, 5 * 60 * 1000);
 
 /* ---------- start ---------- */
 if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+/* パソコン：黄色い枠にマウスをのせると、そばに「クリックで外す」を出す */
+{
+  const tip = document.createElement('div'); tip.className = 'bx-tip'; tip.hidden = true; document.body.appendChild(tip);
+  let cur = null;
+  const hide = () => { tip.hidden = true; cur = null; };
+  const show = rect => {
+    const pe = rect.closest('.page'); if (!pe || pe.classList.contains('draw') || pe.classList.contains('final')) return hide();
+    const on = rect.classList.contains('on');
+    tip.textContent = on ? '✕ クリックで外す' : '＋ クリックで黒塗りに戻す';
+    tip.classList.toggle('add', !on);
+    const r = rect.getBoundingClientRect();
+    tip.style.left = Math.max(8, Math.min(r.left, innerWidth - 200)) + 'px';
+    tip.style.top = Math.max(40, r.top - 6) + 'px';
+    tip.hidden = false; cur = rect;
+  };
+  document.addEventListener('pointerover', e => {
+    if (e.pointerType !== 'mouse') return;
+    const rect = e.target.closest && e.target.closest('rect.bx');
+    if (rect) show(rect); else if (cur) hide();
+  });
+  // クリックで外した／戻したあとは、新しい枠に合わせて表示を更新する
+  document.addEventListener('click', e => {
+    if (!cur) return;
+    requestAnimationFrame(() => {
+      const el = document.elementFromPoint(e.clientX, e.clientY);
+      const rect = el && el.closest && el.closest('rect.bx'); if (rect) show(rect); else hide();
+    });
+  });
+  addEventListener('scroll', hide, { passive:true, capture:true });
+}
 renderCats(); setMode('review'); updateCounts();
 
 })();
