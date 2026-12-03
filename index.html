@@ -347,6 +347,15 @@ body::before{background:linear-gradient(90deg,#66b88f,#3a8a66)!important}
 .dock .lbl{display:inline!important}
 .dock .count-pill{display:inline-flex!important;padding:0!important;font-size:.68rem;color:rgba(255,255,255,.9);font-weight:500}
 .dock .count{font-size:.8rem;color:#fff;font-family:inherit}
+/* 配布版：パソコンなど広い画面では文字を大きく、うすい文字を濃く（読みやすさ優先） */
+@media (min-width:901px){
+  html{font-size:20px}
+  body{font-size:18px}
+  :root,:root:not([data-theme="light"]){--ink-2:#45413a;--ink-3:#625d53}
+  .grid{grid-template-columns:400px minmax(0,1fr)}
+  svg.i{width:20px;height:20px}
+  .dock .seg button,.dock .tog,.dock .icon-btn,.dock .btn.primary{min-height:60px;min-width:76px}
+}
 @media (max-width:600px){
   .dock{width:calc(100% - 16px);max-width:none;padding:7px 6px 8px;bottom:calc(8px + env(safe-area-inset-bottom,0px))}
   .dock-cap{font-size:.74rem}
@@ -357,6 +366,14 @@ body::before{background:linear-gradient(90deg,#66b88f,#3a8a66)!important}
   .dock .seg button,.dock .tog,.dock .icon-btn,.dock .btn.primary{min-width:0;padding:5px 1px;font-size:.66rem;letter-spacing:-.04em}
 }
 .wrap{padding-bottom:150px}
+/* 色の見本（黄色＝自動、ピンク＝自分で追加、点線＝外した） */
+.legend{display:inline-flex;flex-wrap:wrap;gap:4px 14px;align-items:center;color:var(--ink-2)!important;font-weight:700}
+.legend .lg{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend .sw{display:inline-block;width:22px;height:14px;border-radius:3px;flex:none}
+.legend .sw.auto{background:var(--mark-fill);border:2.5px solid var(--mark)}
+.legend .sw.manual{background:var(--manual-fill);border:2.5px solid var(--manual)}
+.legend .sw.off{border:1.5px dashed #8a90a6}
+@media (max-width:600px){.legend{gap:4px 10px;font-size:.74rem}.legend .lg{gap:4px}.legend .sw{width:18px;height:12px}}
 /* パソコン：黄色い枠にマウスをのせると「クリックで外す」を出す */
 .bx-tip{position:fixed;z-index:30;pointer-events:none;padding:5px 10px;border-radius:8px;background:#1c1c1c;color:#fff;font-size:.8rem;font-weight:700;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.2);transform:translateY(-100%)}
 .bx-tip::after{content:"";position:absolute;left:12px;bottom:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#1c1c1c}
@@ -498,7 +515,7 @@ body.cam-first.has-docs .shoot .shoot-txt span{display:none!important}
     <main>
       <div class="stage-head">
         <h2>書類</h2>
-        <span class="small" id="legend">黄色＝自動で検出　ピンク＝手で追加</span>
+        <span class="small legend" id="legend"><span class="lg"><i class="sw auto"></i>自動で見つけた</span><span class="lg"><i class="sw manual"></i>自分で追加</span><span class="lg"><i class="sw off"></i>外した</span></span>
         <button class="btn ghost" id="clearAll" hidden><svg class="i"><use href="#i-x"/></svg>書類をすべて外す</button>
       </div>
       <p class="hint" id="hint">黄色い枠が黒塗りされる場所です。枠をタップすると対象から外せます。</p>
@@ -1163,7 +1180,7 @@ function setApp(app){
   $('#saveDock').querySelector('.lbl').textContent = app === 'zantei' ? '印刷' : '保存';
   $('#saveDock').querySelector('use').setAttribute('href', app === 'zantei' ? '#i-print' : '#i-save');
   $('#saveDock').title = app === 'zantei' ? '印刷' : '保存';
-  $('#legend').textContent = app === 'zantei' ? '青い点線＝白く消す場所　黒枠＝暫定スタンプ' : '黄色＝自動で検出　ピンク＝手で追加';
+  $('#legend').innerHTML = app === 'zantei' ? '青い点線＝白く消す場所　黒枠＝暫定スタンプ' : '<span class="lg"><i class="sw auto"></i>自動で見つけた</span><span class="lg"><i class="sw manual"></i>自分で追加</span><span class="lg"><i class="sw off"></i>外した</span>';
   try { localStorage.setItem('kuronuri-app', app); } catch (e) {}
   docsEl.innerHTML = ''; state.docs.forEach(renderDoc);
   setMode(state.mode); detectAll();
@@ -2231,7 +2248,7 @@ $('#sheetCopy').addEventListener('click', async () => {
 });
 
 /* ---------- version & auto-update ---------- */
-const APP_VERSION = '2.0.0';
+const APP_VERSION = '2.0.1';
 const APP_DATE = '2026年12月3日';
 $('#ver').textContent = `くろぬり（配布版） バージョン ${APP_VERSION}（${APP_DATE}更新）`;
 function newer(a, b){ const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++){ if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; }
