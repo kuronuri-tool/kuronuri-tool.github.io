@@ -311,7 +311,7 @@ h1{color:var(--accent);font-weight:700;letter-spacing:.06em}
 .drop-icon{background:var(--accent)!important;box-shadow:none!important;border-radius:12px!important}
 .btn{border-radius:10px}
 .btn.primary{background:var(--accent)!important;box-shadow:none!important}
-.btn.primary:hover{background:#255a41!important}
+.btn.primary:hover{filter:brightness(.95)}
 .card.appmode{display:none!important}
 .haifu-tag{display:inline-block;margin-left:8px;padding:3px 10px;border-radius:6px;background:#ece5d3;color:var(--ink-2);font-family:var(--font);font-size:.5em;font-weight:700;letter-spacing:.05em;vertical-align:middle}
 .haifu-notice{margin:0 0 18px;padding:12px 16px 12px 44px;border-radius:12px;background:#fdf5df;border:1px solid #ead7a2;color:#5a4615;font-size:.86rem;line-height:1.75;position:relative}
@@ -323,14 +323,61 @@ h1{color:var(--accent);font-weight:700;letter-spacing:.06em}
 .haifu-notice ul{margin:10px 0 2px;padding-left:1.2em}.haifu-notice li{margin:6px 0}.haifu-notice li b{color:#4a3a10}
 
 body{background:linear-gradient(160deg,#fdf8ec 0%,#eef6ee 45%,#dcefe6 100%) fixed!important;min-height:100vh}
-body::before{background:linear-gradient(90deg,#3a8c68,#1f5c4a)!important}
+body::before{background:linear-gradient(90deg,#66b88f,#3a8a66)!important}
 .app-logo{width:52px;height:52px;border-radius:14px;flex:none;box-shadow:0 4px 14px rgba(31,92,74,.25)}
 .glass{background:rgba(255,255,255,.82)!important}
 .top{border-bottom:none!important}
-.btn.primary{background:linear-gradient(135deg,#3a8c68,#1f5c4a)!important}
-.drop-icon{background:linear-gradient(135deg,#3a8c68,#1f5c4a)!important}
-.card h2 .step{background:linear-gradient(135deg,#3a8c68,#1f5c4a)}
+.btn.primary{background:linear-gradient(135deg,#66b88f,#3a8a66)!important}
+.drop-icon{background:linear-gradient(135deg,#66b88f,#3a8a66)!important}
+.card h2 .step{background:linear-gradient(135deg,#66b88f,#3a8a66)}
 @media print{body::before{display:none!important}}
+/* ===== 下の操作メニュー（分かりやすく） ===== */
+.dock{flex-direction:column;align-items:stretch;gap:6px;padding:8px 10px 9px;border-radius:20px;background:#ffffff!important;border:1px solid #cfe3d8!important;width:max-content}
+.dock-cap{text-align:center;font-size:.8rem;font-weight:700;color:var(--accent);line-height:1.4;padding:0 4px}
+.dock-row{display:flex;align-items:stretch;gap:6px}
+.dock .seg{border-radius:14px;padding:3px;background:#e8f1ec;gap:2px}
+.dock .seg button,.dock .tog,.dock .icon-btn,.dock .btn.primary{flex-direction:column;justify-content:center;gap:2px;min-height:54px;min-width:64px;padding:5px 10px;border-radius:11px;font-size:.78rem;font-weight:700;line-height:1.2}
+.dock .seg button{color:var(--ink-2)}
+.dock .seg button[aria-pressed="true"]{background:linear-gradient(135deg,#66b88f,#3a8a66)!important;color:#fff!important;box-shadow:0 1px 4px rgba(58,138,102,.35)}
+.dock .tog{border:1.5px solid #cfe3d8;color:var(--ink-2);background:#fff}
+.dock .tog[aria-pressed="true"]{background:#1c1c1c;color:#fff;border-color:#1c1c1c}
+.dock .icon-btn{width:auto;height:auto;display:flex;align-items:center;border:1.5px solid #cfe3d8;color:var(--ink-2)}
+.dock .icon-btn:disabled{opacity:.35}
+.dock .btn.primary{min-width:72px;padding:5px 14px}
+.dock .lbl{display:inline!important}
+.dock .count-pill{display:inline-flex!important;padding:0!important;font-size:.68rem;color:rgba(255,255,255,.9);font-weight:500}
+.dock .count{font-size:.8rem;color:#fff;font-family:inherit}
+@media (max-width:600px){
+  .dock{width:calc(100% - 16px);max-width:none;padding:7px 6px 8px;bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+  .dock-cap{font-size:.74rem}
+  .dock-row{gap:4px}
+  .dock .seg{flex:2.5 1 0;display:flex}
+  .dock .seg button{flex:1 1 0}
+  .dock .tog,.dock .icon-btn{flex:.95 1 0}.dock .btn.primary{flex:1.05 1 0}
+  .dock .seg button,.dock .tog,.dock .icon-btn,.dock .btn.primary{min-width:0;padding:5px 1px;font-size:.66rem;letter-spacing:-.04em}
+}
+.wrap{padding-bottom:150px}
+/* ===== 書類を追加：3つを同じ大きさで並べる ===== */
+body.cam-first .shoot{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px}
+.shoot-sub{display:contents}
+.shoot .shoot-big,.shoot .shoot-sub .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;min-height:118px;padding:14px 6px;border-radius:14px;cursor:pointer;white-space:normal;transform:none}
+.shoot .shoot-big{background:linear-gradient(135deg,#66b88f,#3a8a66)!important;color:#fff;box-shadow:0 6px 16px rgba(58,138,102,.28)!important;border:0}
+.shoot .shoot-sub .btn{background:#fff;border:1.5px solid #cfe3d8;color:var(--ink);box-shadow:none}
+.shoot .shoot-ic{width:46px;height:46px;border-radius:13px}
+.shoot .shoot-ic svg{width:26px;height:26px}
+.shoot .shoot-sub .shoot-ic{background:#e8f1ec;color:var(--accent)}
+.shoot .shoot-txt{align-items:center;line-height:1.35}
+.shoot .shoot-txt strong{font-size:1rem;font-family:var(--display)}
+.shoot .shoot-txt span{font-size:.72rem;opacity:.85;display:block!important}
+body.cam-first.has-docs .shoot .shoot-big,body.cam-first.has-docs .shoot .shoot-sub .btn{min-height:0;flex-direction:row;padding:10px 6px;gap:6px}
+body.cam-first.has-docs .shoot .shoot-ic{width:30px;height:30px;border-radius:9px}
+body.cam-first.has-docs .shoot .shoot-ic svg{width:18px;height:18px}
+body.cam-first.has-docs .shoot .shoot-txt strong{font-size:.86rem}
+body.cam-first.has-docs .shoot .shoot-txt span{display:none!important}
+.cam-done{background:linear-gradient(135deg,#66b88f,#3a8a66)!important}
+@media (max-width:600px){body.cam-first.has-docs .shoot .shoot-big,body.cam-first.has-docs .shoot .shoot-sub .btn{flex-direction:column;gap:3px;padding:8px 4px}body.cam-first.has-docs .shoot .shoot-txt strong{font-size:.8rem}}
+@media (max-width:600px){.shoot .shoot-txt strong,.shoot .shoot-txt span{white-space:nowrap}.shoot .shoot-txt strong{font-size:.9rem}.shoot .shoot-txt span{font-size:.64rem;letter-spacing:-.03em}.shoot .shoot-big,.shoot .shoot-sub .btn{padding:12px 2px;min-height:108px}}
+@media (max-width:360px){.shoot .shoot-txt strong{font-size:.82rem}.shoot .shoot-txt span{font-size:.6rem}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -338,6 +385,8 @@ body::before{background:linear-gradient(90deg,#3a8c68,#1f5c4a)!important}
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
   <symbol id="i-hand" viewBox="0 0 24 24"><path d="M4 20 14.5 9.5"/><path d="m13 5 6 6"/><path d="M16 3l5 5-3 3-5-5z"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-encircle" viewBox="0 0 24 24"><rect x="2" y="3" width="14" height="12" rx="2" stroke-dasharray="3 2.6"/><path d="M19 15v7M15.5 18.5h7"/></symbol>
+  <symbol id="i-tap" viewBox="0 0 24 24"><path d="M9 12V5a1.5 1.5 0 0 1 3 0v6"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.5-2.1L4.4 16a1.5 1.5 0 0 1 2.3-1.9L9 16.3"/></symbol>
   <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M5 3l14 7-6 2-2 6z"/></symbol>
   <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
   <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></symbol>
@@ -394,10 +443,10 @@ body::before{background:linear-gradient(90deg,#3a8c68,#1f5c4a)!important}
           <span class="small">ドラッグ＆ドロップもOK<br>iPhone・iPadでは「写真を撮る」も選べます</span>
         </label>
         <div class="shoot" id="shoot">
-          <button class="shoot-big" id="camBig"><span class="shoot-ic"><svg class="i"><use href="#i-cam"/></svg></span><span class="shoot-txt"><strong>書類を撮る</strong><span>何枚でも続けて撮れます</span></span></button>
+          <button class="shoot-big" id="camBig"><span class="shoot-ic"><svg class="i"><use href="#i-cam"/></svg></span><span class="shoot-txt"><strong>書類を撮る</strong><span>続けて何枚でも</span></span></button>
           <div class="shoot-sub">
-            <label class="btn" for="filePhoto"><svg class="i"><use href="#i-photo"/></svg>写真から</label>
-            <label class="btn" for="file"><svg class="i"><use href="#i-text"/></svg>PDF・ファイル</label>
+            <label class="btn" for="filePhoto"><span class="shoot-ic"><svg class="i"><use href="#i-photo"/></svg></span><span class="shoot-txt"><strong>写真から</strong><span>撮ってある写真</span></span></label>
+            <label class="btn" for="filePdf"><span class="shoot-ic"><svg class="i"><use href="#i-text"/></svg></span><span class="shoot-txt"><strong>PDFから</strong><span>PDFファイル</span></span></label>
           </div>
         </div>
         <label class="zadd only-z" id="zadd" for="filePdf"><span class="shoot-ic"><svg class="i"><use href="#i-text"/></svg></span><span class="shoot-txt"><strong>PDFを選ぶ</strong><span>ケアプラン第1表のPDFを入れてください</span></span></label>
@@ -437,7 +486,7 @@ body::before{background:linear-gradient(90deg,#3a8c68,#1f5c4a)!important}
         <hr class="sep only-r">
         <button class="btn block only-r" id="copyText"><svg class="i"><use href="#i-text"/></svg>文字だけ確認してコピー</button>
         <span class="small only-r" id="copyHint">AIに貼り付ける用。名前や住所は［氏名］［住所］に置き換わります。</span>
-        <div class="note"><svg class="i"><use href="#i-alert"/></svg><span>手書き・かすれ・縦書きは見落とすことがあります。保存の前に「仕上がり」で全ページを確認してください。</span></div>
+        <div class="note"><svg class="i"><use href="#i-alert"/></svg><span>手書き・かすれ・縦書きは見落とすことがあります。保存の前に「完成を見る」で全ページを確認してください。</span></div>
       </section>
     </aside>
 
@@ -470,14 +519,16 @@ body::before{background:linear-gradient(90deg,#3a8c68,#1f5c4a)!important}
 </div>
 
 <nav class="dock glass" aria-label="操作">
-  <div class="seg" role="group" aria-label="操作モード">
-    <button id="mReview" aria-pressed="true" title="確認"><svg class="i"><use href="#i-cursor"/></svg><span class="lbl">確認</span></button>
-    <button id="mDraw" aria-pressed="false" title="手で囲む"><svg class="i"><use href="#i-hand"/></svg><span class="lbl">手で囲む</span></button>
+  <div class="dock-cap" id="dockCap" aria-live="polite"></div>
+  <div class="dock-row">
+  <div class="seg" role="group" aria-label="指の使い方">
+    <button id="mReview" aria-pressed="true" title="指で選ぶ"><svg class="i"><use href="#i-cursor"/></svg><span class="lbl">指で選ぶ</span></button>
+    <button id="mDraw" aria-pressed="false" title="囲んで追加"><svg class="i"><use href="#i-encircle"/></svg><span class="lbl">囲んで追加</span></button>
   </div>
-  <button class="tog" id="mFinal" aria-pressed="false" title="仕上がり"><svg class="i"><use href="#i-eye"/></svg><span class="lbl">仕上がり</span></button>
-  <button class="icon-btn" id="undo" disabled title="元に戻す" aria-label="元に戻す"><svg class="i"><use href="#i-undo"/></svg></button>
-  <span class="count-pill"><span class="count" id="total">0</span>か所</span>
-  <button class="btn primary" id="saveDock" title="保存"><svg class="i"><use href="#i-save"/></svg><span class="lbl">保存</span></button>
+  <button class="tog" id="mFinal" aria-pressed="false" title="完成を見る"><svg class="i"><use href="#i-eye"/></svg><span class="lbl">完成を見る</span></button>
+  <button class="icon-btn" id="undo" disabled title="1つ戻す" aria-label="1つ戻す"><svg class="i"><use href="#i-undo"/></svg><span class="lbl">1つ戻す</span></button>
+  <button class="btn primary" id="saveDock" title="保存"><svg class="i"><use href="#i-save"/></svg><span class="lbl">保存</span><span class="count-pill"><span class="count" id="total">0</span>か所</span></button>
+  </div>
 </nav>
 <div class="sheet-bg" id="sheetBg" hidden>
   <section class="sheet glass" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
@@ -1091,8 +1142,8 @@ function setApp(app){
   state.app = app; state.undo = []; state.pending = null;
   document.body.classList.toggle('zantei', app === 'zantei');
   $('#appRedact').setAttribute('aria-pressed', app === 'redact'); $('#appZantei').setAttribute('aria-pressed', app === 'zantei');
-  $('#mDraw').querySelector('.lbl').textContent = app === 'zantei' ? '手で白く消す' : '手で囲む';
-  $('#mDraw').title = app === 'zantei' ? '手で白く消す' : '手で囲む';
+  $('#mDraw').querySelector('.lbl').textContent = app === 'zantei' ? '手で白く消す' : '囲んで追加';
+  $('#mDraw').title = app === 'zantei' ? '手で白く消す' : '囲んで追加';
   $('#saveDock').querySelector('.lbl').textContent = app === 'zantei' ? '印刷' : '保存';
   $('#saveDock').querySelector('use').setAttribute('href', app === 'zantei' ? '#i-print' : '#i-save');
   $('#saveDock').title = app === 'zantei' ? '印刷' : '保存';
@@ -1350,7 +1401,7 @@ async function processPdf(doc, file){
         if (deg){ const r = rotateCanvas(canvas, deg); canvas.width = canvas.height = 0; canvas = r; if (deg !== 180) [page.ptW, page.ptH] = [page.ptH, page.ptW]; }
         runs = await ocrRuns(canvas, pr => setStatus(doc, `${i} / ${pdf.numPages} ページ目の文字を読み取り中（スキャンPDF）`, (i - 1 + pr) / pdf.numPages));
       }
-      catch (e) { doc.warn = '文字の読み取りができませんでした。「手で囲む」で消す場所を指定してください。'; console.error(e); }
+      catch (e) { doc.warn = '文字の読み取りができませんでした。「囲んで追加」で消す場所を指定してください。'; console.error(e); }
     }
     await finishPage(page, canvas, runs);
     p.cleanup();
@@ -1374,7 +1425,7 @@ async function processImage(doc, file){
     if (deg){ cv = rotateCanvas(canvas, deg); canvas.width = canvas.height = 0; doc.rotated = deg; }
     runs = await ocrRuns(cv, pr => setStatus(doc, '文字を読み取り中', 0.5 + pr / 2));
   }
-  catch (e) { doc.warn = '文字の読み取りができませんでした。「手で囲む」で消す場所を指定してください。'; console.error(e); }
+  catch (e) { doc.warn = '文字の読み取りができませんでした。「囲んで追加」で消す場所を指定してください。'; console.error(e); }
   page.ptW = cv.width * 0.5; page.ptH = cv.height * 0.5;
   await finishPage(page, cv, runs);
 }
@@ -1669,25 +1720,36 @@ function pickRun(row, a, b, x){
 function applyModeClasses(){
   docsEl.querySelectorAll('.page').forEach(pe => { pe.classList.toggle('draw', state.mode === 'draw'); pe.classList.toggle('final', state.final); });
 }
+const selLabel = () => isTouch() ? '指で選ぶ' : 'クリックで選ぶ';
+function dockCap(){
+  const c = $('#dockCap'); if (!c) return;
+  const t = isTouch();
+  const r = $('#mReview'); r.querySelector('.lbl').textContent = selLabel(); r.title = selLabel();
+  r.querySelector('use').setAttribute('href', t ? '#i-tap' : '#i-cursor');
+  c.textContent = state.final ? '保存したときの見た目です。「もどる」で直せます'
+    : state.mode === 'draw' ? (t ? '消したいところを、指でなぞって囲んでください' : '消したいところを、マウスでドラッグして囲んでください')
+    : (t ? '枠をタップで、黒塗りの付け外しができます' : '枠をクリックで、黒塗りの付け外しができます');
+  $('#mFinal').querySelector('.lbl').textContent = state.final ? 'もどる' : '完成を見る';
+}
 function setMode(m){
   state.mode = m;
   $('#mReview').setAttribute('aria-pressed', m === 'review'); $('#mDraw').setAttribute('aria-pressed', m === 'draw');
   if (zan()){
     $('#hint').textContent = m === 'draw'
-      ? '白く消したいところを1本指・ペン・マウスでなぞって囲みます。2本指でつまむと拡大・縮小できます。スクロールは「確認」に戻してから。'
-      : '青い点線の枠が白く消される場所です。枠をタップすると外せます。「暫定」スタンプは指で動かせます。「仕上がり」で保存後の見た目を確認できます。';
-    applyModeClasses(); return;
+      ? '白く消したいところを1本指・ペン・マウスでなぞって囲みます。2本指でつまむと拡大・縮小できます。画面を動かすときは「' + selLabel() + '」に戻してください。'
+      : '青い点線の枠が白く消される場所です。枠をタップすると外せます。「暫定」スタンプは指で動かせます。「完成を見る」で保存後の見た目を確認できます。';
+    applyModeClasses(); dockCap(); return;
   }
   $('#hint').textContent = m === 'draw'
-    ? '消したいところを1本指・ペン・マウスでなぞって囲みます。2本指でつまむと拡大・縮小できます。スクロールは「確認」に戻してから。'
+    ? '消したいところを1本指・ペン・マウスでなぞって囲みます。2本指でつまむと拡大・縮小できます。画面を動かすときは「' + selLabel() + '」に戻してください。'
     : (isTouch()
       ? '黄色い枠が黒塗りされる場所です。枠をタップすると外せます。点線の枠（読み取った文字）をタップすると黒塗りに追加、長押しするとその行の最後までまとめて黒塗りにできます。'
       : '黄色い枠が黒塗りされる場所です。枠をクリックすると外せます。点線の枠（読み取った文字）をクリックすると黒塗りに追加、文字の上をドラッグでなぞると、なぞった範囲をまとめて黒塗りにできます。');
-  applyModeClasses();
+  applyModeClasses(); dockCap();
 }
 $('#mReview').addEventListener('click', () => setMode('review'));
 $('#mDraw').addEventListener('click', () => setMode('draw'));
-$('#mFinal').addEventListener('click', () => { state.final = !state.final; $('#mFinal').setAttribute('aria-pressed', state.final); applyModeClasses(); });
+$('#mFinal').addEventListener('click', () => { state.final = !state.final; $('#mFinal').setAttribute('aria-pressed', state.final); applyModeClasses(); dockCap(); });
 $('#undo').addEventListener('click', () => {
   const a = state.undo.pop(); if (!a) return;
   if (a.type === 'toggle') a.box.on = !a.box.on;
@@ -1710,7 +1772,7 @@ async function addFiles(files, opt = {}){
     catch (e){ console.error(e); doc.error = (e && e.message && /[ぁ-ん]/.test(e.message)) ? e.message : 'このファイルは読み込めませんでした。パスワード付きPDFや壊れたファイルでないか確認してください。'; }
     doc.done = true;
     if (!doc.error && doc.ocr && !doc.warn && doc.pages.reduce((s, p) => s + (p.nChars || 0), 0) < 5)
-      doc.warn = '文字をほとんど読み取れませんでした。手書き・暗い写真・ぼやけた写真は苦手です。「手で囲む」で消す場所を指定してください。';
+      doc.warn = '文字をほとんど読み取れませんでした。手書き・暗い写真・ぼやけた写真は苦手です。「囲んで追加」で消す場所を指定してください。';
     detectAll(); renderDoc(doc);
     if (!doc.error && doc.ocr) toast(`読み取った文字には点線の枠が付きます。タップすると${ink()}にできます`);
   }
@@ -1892,7 +1954,8 @@ async function saveFlow(filename, build){
     const items = state.pending.items; state.pending = null; const sh = await shareFiles(items); if (sh) return sh === 'ok';
   }
   let handle = null;
-  if (!downloads && !isTouch() && window.showSaveFilePicker){
+  // 配布版：ブラウザの警告を出さないため、保存先を選ぶ画面は使わず、ふつうのダウンロードにする
+  if (false){
     if (!(await saveInfoOnce())){ toast('保存をキャンセルしました'); return false; }
     const ext = (filename.match(/\.(\w+)$/) || [])[1] || 'pdf';
     try { handle = await window.showSaveFilePicker({ suggestedName: filename, types: [FILE_TYPES[ext === 'jpeg' ? 'jpg' : ext] || FILE_TYPES.pdf] }); }
@@ -2137,8 +2200,8 @@ $('#sheetCopy').addEventListener('click', async () => {
 });
 
 /* ---------- version & auto-update ---------- */
-const APP_VERSION = '1.9.6';
-const APP_DATE = '2026年12月2日';
+const APP_VERSION = '1.9.7';
+const APP_DATE = '2026年12月3日';
 $('#ver').textContent = `くろぬり（配布版） バージョン ${APP_VERSION}（${APP_DATE}更新）`;
 function newer(a, b){ const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++){ if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; }
 // a fresh address every time, so neither the browser nor the CDN can hand back an old copy
