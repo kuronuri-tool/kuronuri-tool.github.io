@@ -1989,7 +1989,7 @@ async function saveDoc(doc, btn){
   let ok = false;
   try {
     if (doc.kind === 'image') ok = await saveFlow(imageName(doc), async () => (await imageItem(doc)).blob);
-    else ok = await saveFlow(`${baseName(doc.name)}${outSuffix()}.pdf`, () => buildPdf([doc]));
+    else ok = await saveFlow(pdfName([doc]), () => buildPdf([doc]));
   } catch (e){ console.error(e); toast('保存用ファイルを作れませんでした'); }
   btn.disabled = false; btn.innerHTML = label;
   if (ok) clearSaved([doc]);
@@ -1998,13 +1998,28 @@ $('#saveAll').addEventListener('click', async e => {
   const docs = state.docs.filter(d => d.done && !d.error && d.pages.length); if (!docs.length) return;
   const btn = e.currentTarget; btn.disabled = true; const label = btn.innerHTML; btn.textContent = "作成中…";
   let ok = false;
-  try { ok = await saveFlow(docs.length === 1 ? `${baseName(docs[0].name)}${outSuffix()}.pdf` : `${zan() ? '暫定プラン' : '黒塗り書類'}_${docs.length}件.pdf`, () => buildPdf(docs)); }
+  try { ok = await saveFlow(pdfName(docs), () => buildPdf(docs)); }
   catch (err){ console.error(err); toast('保存用ファイルを作れませんでした'); }
   btn.disabled = false; btn.innerHTML = label;
   if (ok) clearSaved(docs);
 });
 
-function imageName(doc){ return `${baseName(doc.name)}${outSuffix()}.${doc.png ? 'png' : 'jpg'}`; }
+// 配布版：保存するファイル名に元の名前を使わない（元の名前に利用者番号などが入っていることがあるため）
+// 黒塗り_月日_時分（同じ書類の状態のあいだは同じ時刻を使う）
+let outStampVer = null, outStampVal = '';
+function outStamp(){
+  if (outStampVer !== state.ver){ const d = new Date(), z = n => String(n).padStart(2, '0'); outStampVal = `${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}`; outStampVer = state.ver; }
+  return outStampVal;
+}
+function pdfName(docs){
+  if (zan()) return docs.length === 1 ? `${baseName(docs[0].name)}${outSuffix()}.pdf` : `暫定プラン_${docs.length}件.pdf`;
+  return docs.length === 1 ? `黒塗り_${outStamp()}.pdf` : `黒塗り_${outStamp()}_${docs.length}件.pdf`;
+}
+function imageName(doc){
+  if (zan()) return `${baseName(doc.name)}${outSuffix()}.${doc.png ? 'png' : 'jpg'}`;
+  const n = state.docs.filter(d => d.kind === 'image').indexOf(doc) + 1;
+  return `黒塗り_${outStamp()}_${n || 1}.${doc.png ? 'png' : 'jpg'}`;
+}
 // Screenshots/photos keep their format (PNG stays PNG so text stays sharp).
 async function imageItem(doc){
   const c = await flatten(doc.pages[0]);
@@ -2216,7 +2231,7 @@ $('#sheetCopy').addEventListener('click', async () => {
 });
 
 /* ---------- version & auto-update ---------- */
-const APP_VERSION = '1.9.9';
+const APP_VERSION = '2.0.0';
 const APP_DATE = '2026年12月3日';
 $('#ver').textContent = `くろぬり（配布版） バージョン ${APP_VERSION}（${APP_DATE}更新）`;
 function newer(a, b){ const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++){ if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; }
