@@ -128,6 +128,15 @@ textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(
 .pages{display:flex;flex-direction:column;gap:18px;padding:6px 18px 22px}
 @media (max-width:520px){.pages{padding:4px 10px 14px}.card{padding:16px}}
 .page{position:relative;margin:0 auto;width:100%;max-width:880px;background:#fff;line-height:0;border-radius:6px;overflow:hidden;box-shadow:var(--shadow-lg)}
+/* 大きく表示: the page at twice the width, slid left/right with a finger */
+.doc.big .pages{overflow-x:auto;-webkit-overflow-scrolling:touch;align-items:flex-start}
+.doc.big .page{width:200%;max-width:none;flex:none;margin:0}
+.doc-meta .btn[data-act="big"][aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+@media (max-width:600px){
+  .wrap{padding-bottom:190px}
+  body.has-docs #hint{display:none}
+  .doc-meta .btn{padding:7px 12px;min-height:38px;font-size:.84rem}
+}
 .page img{display:block;width:100%;height:auto}
 .page{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .page svg{position:absolute;inset:0;width:100%;height:100%}
@@ -148,6 +157,12 @@ html,body{overflow-anchor:none}
 .final .wd,.draw .wd{display:none}
 .sel{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5;stroke-dasharray:5 4;vector-effect:non-scaling-stroke;pointer-events:none}
 .tmp{fill:var(--manual-fill);stroke:var(--manual);stroke-width:2;vector-effect:non-scaling-stroke}
+.selg{pointer-events:none}
+.selbox{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4;vector-effect:non-scaling-stroke}
+.hd{fill:#fff;stroke:var(--accent);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.hd-del{fill:#e11d48;stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}
+.hd-x{stroke:#fff;stroke-width:2.5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.final .selg{display:none}
 .busy{display:flex;align-items:center;gap:12px;padding:6px 18px 20px;font-size:.88rem;color:var(--ink-2)}
 .bar{flex:1;height:8px;border-radius:999px;background:var(--hair);overflow:hidden;max-width:300px}
 .bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0;transition:width .25s}
@@ -381,6 +396,13 @@ body::before{background:linear-gradient(90deg,#66b88f,#3a8a66)!important}
   .dock .seg button,.dock .tog,.dock .icon-btn,.dock .btn.primary{min-width:0;padding:5px 1px;font-size:.66rem;letter-spacing:-.04em}
 }
 .wrap{padding-bottom:150px}
+/* 囲んで追加 on iPad/phones: a faint reminder that two fingers zoom and scroll */
+.pinch-hint{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:14;display:flex;align-items:center;gap:8px;max-width:calc(100% - 24px);padding:8px 14px;border-radius:999px;background:rgba(20,23,38,.78);color:#fff;font-size:.82rem;font-weight:700;pointer-events:none;transition:opacity .6s;opacity:1}
+.pinch-hint.faint{opacity:.45}
+.pinch-hint{width:max-content;white-space:nowrap}
+@media (max-width:420px){.pinch-hint{font-size:.74rem;padding:7px 12px}}
+.pinch-hint svg{width:20px;height:20px;flex:none}
+@media (max-width:600px){.wrap{padding-bottom:190px}}
 /* しくみの図 */
 button.privacy{cursor:pointer;font-family:inherit;border:0}
 .how-more{margin-left:6px;padding:2px 8px;border-radius:6px;background:var(--accent);color:#fff;font-size:.74rem}
@@ -451,6 +473,7 @@ body.cam-first.has-docs .shoot .shoot-txt span{display:none!important}
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
   <symbol id="i-hand" viewBox="0 0 24 24"><path d="M4 20 14.5 9.5"/><path d="m13 5 6 6"/><path d="M16 3l5 5-3 3-5-5z"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="i-encircle" viewBox="0 0 24 24"><rect x="2" y="3" width="14" height="12" rx="2" stroke-dasharray="3 2.6"/><path d="M19 15v7M15.5 18.5h7"/></symbol>
   <symbol id="i-tap" viewBox="0 0 24 24"><path d="M9 12V5a1.5 1.5 0 0 1 3 0v6"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.5-2.1L4.4 16a1.5 1.5 0 0 1 2.3-1.9L9 16.3"/></symbol>
@@ -667,6 +690,7 @@ body.cam-first.has-docs .shoot .shoot-txt span{display:none!important}
     </div>
   </section>
 </div>
+<div class="pinch-hint" id="pinchHint" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11V4.5a1.5 1.5 0 0 1 3 0V12"/><path d="M14 11.5V6.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a5 5 0 0 1-4-2l-3-4a1.5 1.5 0 0 1 2.3-1.9L8 15"/></svg><span id="pinchText"></span></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="cam" id="cam" hidden role="dialog" aria-modal="true" aria-label="カメラで続けて撮る">
   <div class="cam-view" id="camView">
@@ -1373,8 +1397,8 @@ function adaptiveBW(d, W, H){
   for (let j = 0, i = 0; j < out.length; j++, i += 4) d[i] = d[i+1] = d[i+2] = out[j];
 }
 function ocrCanvas(src){
-  const k = Math.max(src.width, src.height) < 1800 ? 2 : 1;
-  const c = document.createElement('canvas'); c.width = src.width * k; c.height = src.height * k;
+  const big = Math.max(src.width, src.height), k = big < 1800 ? Math.min(2, 2400 / big) : 1;
+  const c = document.createElement('canvas'); c.width = Math.round(src.width * k); c.height = Math.round(src.height * k);
   const ctx = c.getContext('2d', { willReadFrequently:true });
   ctx.imageSmoothingQuality = 'high'; ctx.drawImage(src, 0, 0, c.width, c.height);
   const img = ctx.getImageData(0, 0, c.width, c.height), d = img.data;
@@ -1534,6 +1558,7 @@ async function processPdf(doc, file){
   const pdf = await pdfjsLib.getDocument({ data, CMapReaderFactory: JaCMapReader, isEvalSupported: false, useSystemFonts: true }).promise;
   doc.total = pdf.numPages;
   for (let i = 1; i <= pdf.numPages; i++){
+    if (doc.removed) return; // 書類を外す was pressed: stop reading the rest
     const page = { n:i, boxes:[] }; doc.pages.push(page);
     setStatus(doc, `${i} / ${pdf.numPages} ページ目を読み込み中`, (i - 1) / pdf.numPages);
     const p = await pdf.getPage(i);
@@ -1555,7 +1580,7 @@ async function processPdf(doc, file){
         if (deg){ const r = rotateCanvas(canvas, deg); canvas.width = canvas.height = 0; canvas = r; if (deg !== 180) [page.ptW, page.ptH] = [page.ptH, page.ptW]; }
         runs = await ocrRuns(canvas, pr => setStatus(doc, `${i} / ${pdf.numPages} ページ目の文字を読み取り中（スキャンPDF）`, (i - 1 + pr) / pdf.numPages));
       }
-      catch (e) { doc.warn = '文字の読み取りができませんでした。「囲んで追加」で消す場所を指定してください。'; console.error(e); }
+      catch (e) { doc.warn = '文字の読み取りができませんでした。「囲んで追加」を押して、消したい所をタップしてください。'; console.error(e); }
     }
     await finishPage(page, canvas, runs);
     p.cleanup();
@@ -1573,13 +1598,14 @@ async function processImage(doc, file){
   URL.revokeObjectURL(url);
   const page = { n:1, boxes:[] }; doc.pages.push(page); doc.total = 1; doc.ocr = true;
   let runs = [], cv = canvas;
-  setStatus(doc, '写真の向きを確認中（初回は準備に少し時間がかかります）', 0);
+  setStatus(doc, doc.cam ? '文字を読み取り中（初回は準備に少し時間がかかります）' : '写真の向きを確認中（初回は準備に少し時間がかかります）', 0);
   try {
-    const deg = await bestRotation(canvas, d => setStatus(doc, '写真の向きを確認中', [0, 90, 270, 180].indexOf(d) / 8));
+    // the orientation check reads the photo up to 4 times; photos from the in-app camera are upright already
+    const deg = doc.cam ? 0 : await bestRotation(canvas, d => setStatus(doc, '写真の向きを確認中', [0, 90, 270, 180].indexOf(d) / 8));
     if (deg){ cv = rotateCanvas(canvas, deg); canvas.width = canvas.height = 0; doc.rotated = deg; }
-    runs = await ocrRuns(cv, pr => setStatus(doc, '文字を読み取り中', 0.5 + pr / 2));
+    runs = await ocrRuns(cv, pr => setStatus(doc, '文字を読み取り中', (doc.cam ? 0 : 0.5) + pr * (doc.cam ? 1 : 0.5)));
   }
-  catch (e) { doc.warn = '文字の読み取りができませんでした。「囲んで追加」で消す場所を指定してください。'; console.error(e); }
+  catch (e) { doc.warn = '文字の読み取りができませんでした。「囲んで追加」を押して、消したい所をタップしてください。'; console.error(e); }
   page.ptW = cv.width * 0.5; page.ptH = cv.height * 0.5;
   await finishPage(page, cv, runs);
 }
@@ -1589,8 +1615,10 @@ const docsEl = $('#docs');
 function docEl(doc){ return docsEl.querySelector(`[data-doc="${doc.id}"]`); }
 
 function renderDoc(doc){
+  if (!state.docs.includes(doc)){ const old = docEl(doc); if (old) old.remove(); return; } // removed while it was still loading
   let el = docEl(doc);
   if (!el){ el = document.createElement('section'); el.className = 'doc'; el.dataset.doc = doc.id; docsEl.appendChild(el); }
+  el.classList.toggle('big', !!doc.big);
   const ready = doc.done && !doc.error;
   el.innerHTML = `
     <div class="doc-head">
@@ -1601,6 +1629,7 @@ function renderDoc(doc){
       <div class="doc-meta">
         ${doc.ocr ? '<span class="tag">写真・スキャンから読み取り</span>' : ''}
         <span class="status"></span>
+        ${ready ? `<button class="btn" data-act="big" aria-pressed="${!!doc.big}"><svg class="i"><use href="#i-zoom"/></svg>${doc.big ? '全体を表示' : '大きく表示'}</button>` : ''}
         ${ready && doc.ocr ? `<button class="btn" data-act="rotl" title="左（反時計回り）に90°回して読み直す"><svg class="i"><use href="#i-rotate-l"/></svg>左に回す</button><button class="btn" data-act="rotr" title="右（時計回り）に90°回して読み直す"><svg class="i"><use href="#i-rotate"/></svg>右に回す</button>` : ''}
         ${ready ? (zan() ? `<button class="btn" data-act="print"><svg class="i"><use href="#i-print"/></svg>印刷</button>` : `<button class="btn" data-act="save"><svg class="i"><use href="#i-save"/></svg>${doc.kind === 'image' ? '画像で保存' : 'PDFで保存'}</button>`) : ''}
       </div>
@@ -1636,7 +1665,24 @@ function setStatus(doc, msg, frac){
 function renderOverlay(pe, page){
   const svg = pe.querySelector('svg');
   const words = (page.words || []).map((w, i) => `<rect class="wd" data-w="${i}" x="${w.x0.toFixed(1)}" y="${w.y0.toFixed(1)}" width="${(w.x1 - w.x0).toFixed(1)}" height="${(w.y1 - w.y0).toFixed(1)}"></rect>`).join('');
-  svg.innerHTML = words + page.boxes.map(b => `<rect class="bx ${b.on ? 'on' : 'off'} ${b.auto ? '' : 'manual'}" data-id="${b.id}" x="${b.x0.toFixed(1)}" y="${b.y0.toFixed(1)}" width="${(b.x1 - b.x0).toFixed(1)}" height="${(b.y1 - b.y0).toFixed(1)}" rx="2"><title>${esc(TAGS[b.cat] || '')}${b.text ? '：' + esc(b.text) : ''}</title></rect>`).join('') + (zan() && Z.stamp && page.stamp ? stampSvg(page.stamp) : '');
+  svg.innerHTML = words + page.boxes.map(b => `<rect class="bx ${b.on ? 'on' : 'off'} ${b.auto ? '' : 'manual'}" data-id="${b.id}" x="${b.x0.toFixed(1)}" y="${b.y0.toFixed(1)}" width="${(b.x1 - b.x0).toFixed(1)}" height="${(b.y1 - b.y0).toFixed(1)}" rx="2"><title>${esc(TAGS[b.cat] || '')}${b.text ? '：' + esc(b.text) : ''}</title></rect>`).join('') + (zan() && Z.stamp && page.stamp ? stampSvg(page.stamp) : '') + selHandles(svg, page);
+}
+// the box being adjusted in 囲んで追加: dashed outline, four round corners, ✕ to delete
+// where the ✕ sits: above the top-right corner, moved inside when the box touches the page edge
+function delSpot(b, r, page){
+  const x = b.x1 + r * 1.4 + r > page.w ? b.x0 - r * 1.4 : b.x1 + r * 1.4;
+  const y = b.y0 - r * 1.4 - r < 0 ? b.y1 + r * 1.4 : b.y0 - r * 1.4;
+  return [Math.max(r, Math.min(page.w - r, x)), Math.max(r, Math.min(page.h - r, y))];
+}
+function selHandles(svg, page){
+  if (state.mode !== 'draw' || !page.sel) return '';
+  const b = page.boxes.find(x => x.id === page.sel); if (!b){ page.sel = null; return ''; }
+  // drawn smaller than the area a finger can grab (that stays 13px, see hr() in attachPageEvents)
+  const u = page.w / (svg.getBoundingClientRect().width || page.w), r = 13 * u, rc = 7 * u, rd = 9 * u, f = v => v.toFixed(1);
+  const dots = [[b.x0, b.y0], [b.x1, b.y0], [b.x0, b.y1], [b.x1, b.y1]].map(([x, y]) => `<circle class="hd" cx="${f(x)}" cy="${f(y)}" r="${f(rc)}"></circle>`).join('');
+  const [dx, dy] = delSpot(b, r, page), k = rd * 0.45;
+  return `<g class="selg"><rect class="selbox" x="${f(b.x0)}" y="${f(b.y0)}" width="${f(b.x1 - b.x0)}" height="${f(b.y1 - b.y0)}"></rect>${dots}`
+    + `<circle class="hd-del" cx="${f(dx)}" cy="${f(dy)}" r="${f(rd)}"></circle><path class="hd-x" d="M${f(dx - k)} ${f(dy - k)}L${f(dx + k)} ${f(dy + k)}M${f(dx + k)} ${f(dy - k)}L${f(dx - k)} ${f(dy + k)}"></path></g>`;
 }
 function renderAllOverlays(){
   for (const doc of state.docs) for (const page of doc.pages){
@@ -1662,6 +1708,7 @@ function updateCounts(){
   document.querySelectorAll('#zopts [data-z]').forEach(b => { const n = b.querySelector('.n'); if (n) n.textContent = Z[b.dataset.z] ? (counts[b.dataset.z] || 0) : '–'; });
   $('#copyHint').textContent = onlyImages ? 'AIに貼り付ける用。名前や住所は［氏名］［住所］に置き換わります。スクショや写真は、黒塗りした画像をそのままAIに渡す方が正確です。' : 'AIに貼り付ける用。名前や住所は［氏名］［住所］に置き換わります。';
   $('#saveAll').disabled = !any; $('#copyText').disabled = !any; $('#saveDock').disabled = !any;
+  updatePinchHint();
 }
 
 function renderCats(){
@@ -1785,58 +1832,128 @@ function attachPageEvents(pe, doc, page){
   };
   svg.addEventListener('pointerup', endDrag);
   svg.addEventListener('pointercancel', () => { ds = null; if (selRect){ selRect.remove(); selRect = null; } });
-  // 囲んで追加: one finger draws a box; two fingers zoom and move the page (done here, because the iPad's
-  // Safari can't hand only the pinch to the browser — it would scroll and cut every stroke short)
+  // 囲んで追加: one finger draws a box; two fingers zoom, move the zoomed page, and scroll the screen once the
+  // page edge is reached (done here, because the iPad's Safari can't hand only the pinch to the browser)
   const pts = new Map(); let pinch = null;
   const img = pe.querySelector('img');
   const cancelDraw = () => { start = null; if (tmp){ tmp.remove(); tmp = null; } };
   const z = () => page.zoom || (page.zoom = { s: 1, tx: 0, ty: 0 });
   const applyZoom = () => { const q = z(), t = q.s === 1 && !q.tx && !q.ty ? '' : `translate(${q.tx}px,${q.ty}px) scale(${q.s})`; img.style.transform = svg.style.transform = t; };
-  const local = e => { const r = pe.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
   const forget = e => pts.delete(e.pointerId);
   window.addEventListener('pointerup', forget, true); window.addEventListener('pointercancel', forget, true);
+  // one finger: tap = a box appears there (then drag its round corners to fit), drag = draw a box,
+  // press inside a box = move it, ✕ = delete it
+  let act = null;
+  const hr = () => 13 * page.w / (svg.getBoundingClientRect().width || page.w); // handle radius in page units
+  const selBox = () => page.boxes.find(b => b.id === page.sel);
+  const inBox = (p, b) => p.x >= b.x0 && p.x <= b.x1 && p.y >= b.y0 && p.y <= b.y1;
+  const corners = b => ({ nw: [b.x0, b.y0], ne: [b.x1, b.y0], sw: [b.x0, b.y1], se: [b.x1, b.y1] });
+  const near = (p, q, r) => Math.hypot(p.x - q[0], p.y - q[1]) <= r;
+  const delPos = b => delSpot(b, hr(), page);
+  const keep = b => ({ x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1 });
+  const redraw = () => { renderOverlay(pe, page); updateCounts(); };
   svg.addEventListener('pointerdown', e => {
     if (state.mode !== 'draw') return;
-    if (e.isPrimary){ pts.clear(); pinch = null; }
-    pts.set(e.pointerId, local(e));
+    if (e.isPrimary){ pts.clear(); pinch = null; act = null; }
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     try { svg.setPointerCapture(e.pointerId); } catch (err) {}
-    if (pts.size === 2){ // second finger: stop drawing, start zooming
-      cancelDraw();
-      const [a, b] = [...pts.values()], q = z();
-      pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, s: q.s, tx: q.tx, ty: q.ty };
+    if (pts.size === 2){ // second finger: stop drawing, start zooming / scrolling
+      cancelDraw(); act = null;
+      const [a, b] = [...pts.values()];
+      pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 };
       return;
     }
     if (pts.size > 2 || pinch) return;
-    start = svgPoint(svg, e);
-    tmp = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); tmp.setAttribute('class', 'tmp'); svg.appendChild(tmp);
+    const p = svgPoint(svg, e), r = hr(), sel = selBox();
+    if (sel){
+      if (near(p, delPos(sel), r * 1.7)){
+        page.boxes = page.boxes.filter(b => b !== sel); state.undo.push({ type:'remove', page, box: sel }); page.sel = null;
+        redraw(); toast('枠を消しました'); return;
+      }
+      // a corner wins when the finger is right on it, or just outside the box; inside, the box moves
+      const c = Object.entries(corners(sel)).filter(([, q]) => near(p, q, r * 1.2) || (near(p, q, r * 2) && !inBox(p, sel)))
+        .sort((m, n) => Math.hypot(p.x - m[1][0], p.y - m[1][1]) - Math.hypot(p.x - n[1][0], p.y - n[1][1]))[0]; // the nearest one
+      if (c){ act = { kind: 'resize', corner: c[0], box: sel, orig: keep(sel) }; return; }
+      if (inBox(p, sel)){ act = { kind: 'move', box: sel, p0: p, orig: keep(sel) }; return; }
+    }
+    const hit = [...page.boxes].reverse().find(b => !b.auto && b.on && inBox(p, b));
+    if (hit){ page.sel = hit.id; act = { kind: 'move', box: hit, p0: p, orig: keep(hit) }; redraw(); return; }
+    // while a box is being adjusted (on any page), a tap elsewhere only finishes that — it doesn't make a new box
+    const busySel = state.docs.some(d => d.pages.some(pg => pg.sel));
+    act = { kind: 'pending', p0: p, cx: e.clientX, cy: e.clientY, deselect: busySel };
   });
   svg.addEventListener('pointermove', e => {
-    if (pts.has(e.pointerId)) pts.set(e.pointerId, local(e));
+    if (pts.has(e.pointerId)) pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pinch && pts.size >= 2){
-      const [a, b] = [...pts.values()], q = z(), W = pe.clientWidth, H = pe.clientHeight;
-      const sc = Math.max(1, Math.min(6, pinch.s * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d));
-      const cx = (pinch.mx - pinch.tx) / pinch.s, cy = (pinch.my - pinch.ty) / pinch.s, mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-      q.s = sc; q.tx = Math.min(0, Math.max(W - W * sc, mx - cx * sc)); q.ty = Math.min(0, Math.max(H - H * sc, my - cy * sc));
-      applyZoom(); return;
+      const [a, b] = [...pts.values()], q = z(), r = pe.getBoundingClientRect(), W = pe.clientWidth, H = pe.clientHeight;
+      const d = Math.hypot(a.x - b.x, a.y - b.y) || 1, cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
+      const sc = Math.max(1, Math.min(6, q.s * d / pinch.d));
+      // keep the spot under the fingers where it is while zooming, then follow the fingers
+      const mx = cx - r.left, my = cy - r.top;
+      const wantX = mx - (mx - q.tx) / q.s * sc + (cx - pinch.cx), wantY = my - (my - q.ty) / q.s * sc + (cy - pinch.cy);
+      const tx = Math.min(0, Math.max(W - W * sc, wantX)), ty = Math.min(0, Math.max(H - H * sc, wantY));
+      q.s = sc; q.tx = tx; q.ty = ty; applyZoom();
+      if (!pinchKnown.draw && Math.abs(sc - 1) > 0.15){ pinchKnown.draw = true; updatePinchHint(); }
+      // whatever the page can't move any further scrolls the screen (and the wide page in 大きく表示)
+      if (Math.abs(wantY - ty) > 0.5) window.scrollBy(0, -(wantY - ty));
+      const box = pe.closest('.pages'); if (box && Math.abs(wantX - tx) > 0.5) box.scrollLeft -= (wantX - tx);
+      pinch.d = d; pinch.cx = cx; pinch.cy = cy;
+      return;
     }
-    if (!start || !tmp) return;
-    const p = svgPoint(svg, e);
-    tmp.setAttribute('x', Math.min(start.x, p.x)); tmp.setAttribute('y', Math.min(start.y, p.y));
-    tmp.setAttribute('width', Math.abs(p.x - start.x)); tmp.setAttribute('height', Math.abs(p.y - start.y));
+    if (!act) return;
+    const p = svgPoint(svg, e), b = act.box;
+    if (act.kind === 'pending'){
+      if (Math.hypot(e.clientX - act.cx, e.clientY - act.cy) < 8) return;
+      act.kind = 'drag'; start = act.p0; page.sel = null; renderOverlay(pe, page);
+      tmp = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); tmp.setAttribute('class', 'tmp'); svg.appendChild(tmp);
+    }
+    if (act.kind === 'drag'){
+      tmp.setAttribute('x', Math.min(start.x, p.x)); tmp.setAttribute('y', Math.min(start.y, p.y));
+      tmp.setAttribute('width', Math.abs(p.x - start.x)); tmp.setAttribute('height', Math.abs(p.y - start.y));
+      return;
+    }
+    if (act.kind === 'move'){
+      const dx = Math.max(-act.orig.x0, Math.min(page.w - act.orig.x1, p.x - act.p0.x)), dy = Math.max(-act.orig.y0, Math.min(page.h - act.orig.y1, p.y - act.p0.y));
+      b.x0 = act.orig.x0 + dx; b.x1 = act.orig.x1 + dx; b.y0 = act.orig.y0 + dy; b.y1 = act.orig.y1 + dy;
+    }
+    if (act.kind === 'resize'){
+      const o = act.orig, x = Math.max(0, Math.min(page.w, p.x)), y = Math.max(0, Math.min(page.h, p.y));
+      const ax = act.corner[1] === 'w' ? o.x1 : o.x0, ay = act.corner[0] === 'n' ? o.y1 : o.y0; // the opposite corner stays put
+      b.x0 = Math.min(ax, x); b.x1 = Math.max(ax, x); b.y0 = Math.min(ay, y); b.y1 = Math.max(ay, y);
+    }
+    renderOverlay(pe, page);
   });
   const end = e => {
     pts.delete(e.pointerId);
     if (pinch){ if (pts.size < 2) pinch = null; return; } // lifting a zoom finger never draws
-    if (!start) return;
+    const a = act; act = null; if (!a) return;
     const p = svgPoint(svg, e);
-    const b = { id: state.seq++, x0:Math.min(start.x, p.x), y0:Math.min(start.y, p.y), x1:Math.max(start.x, p.x), y1:Math.max(start.y, p.y), cat:'manual', text:'', auto:false, on:true };
-    start = null; if (tmp){ tmp.remove(); tmp = null; }
-    if (b.x1 - b.x0 < 6 || b.y1 - b.y0 < 6) return;
-    page.boxes.push(b); state.undo.push({ type:'add', page, box:b });
-    renderOverlay(pe, page); updateCounts();
+    if (a.kind === 'pending' && a.deselect){
+      for (const d of state.docs) for (const pg of d.pages) pg.sel = null;
+      renderAllOverlays(); return;
+    }
+    if (a.kind === 'pending'){ // a tap: put a box of about one name's size there, ready to be adjusted
+      const hs = (page.rows || []).map(r => r.h).filter(Boolean).sort((m, n) => m - n);
+      const lh = hs.length ? hs[hs.length >> 1] : page.h / 45, bh = lh * 1.6, bw = Math.min(page.w * 0.6, lh * 6);
+      const x0 = Math.max(0, Math.min(page.w - bw, p.x - bw / 2)), y0 = Math.max(0, Math.min(page.h - bh, p.y - bh / 2));
+      const b = { id: state.seq++, x0, y0, x1: x0 + bw, y1: y0 + bh, cat:'manual', text:'', auto:false, on:true };
+      page.boxes.push(b); state.undo.push({ type:'add', page, box:b }); page.sel = b.id;
+      redraw(); return;
+    }
+    if (a.kind === 'drag'){
+      const b = { id: state.seq++, x0:Math.min(start.x, p.x), y0:Math.min(start.y, p.y), x1:Math.max(start.x, p.x), y1:Math.max(start.y, p.y), cat:'manual', text:'', auto:false, on:true };
+      start = null; if (tmp){ tmp.remove(); tmp = null; }
+      if (b.x1 - b.x0 < 6 || b.y1 - b.y0 < 6) return;
+      page.boxes.push(b); state.undo.push({ type:'add', page, box:b }); page.sel = b.id;
+      redraw(); return;
+    }
+    const b = a.box, o = a.orig; // move / resize
+    if (b.x1 - b.x0 < 6 || b.y1 - b.y0 < 6) Object.assign(b, o);
+    if (b.x0 !== o.x0 || b.y0 !== o.y0 || b.x1 !== o.x1 || b.y1 !== o.y1) state.undo.push({ type:'edit', page, box: b, prev: o });
+    redraw();
   };
   svg.addEventListener('pointerup', end);
-  svg.addEventListener('pointercancel', e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; cancelDraw(); });
+  svg.addEventListener('pointercancel', e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (act && act.orig) Object.assign(act.box, act.orig); act = null; cancelDraw(); renderOverlay(pe, page); });
 }
 
 // words on the same line as w, left to right
@@ -1899,9 +2016,40 @@ function applyModeClasses(){
   docsEl.querySelectorAll('.page').forEach(pe => { pe.classList.toggle('draw', state.mode === 'draw'); pe.classList.toggle('final', state.final); });
   if (state.mode !== 'draw'){ // zoom belongs to 囲んで追加 only
     docsEl.querySelectorAll('.page img,.page svg').forEach(el => { el.style.transform = ''; });
-    for (const d of state.docs) for (const pg of d.pages) pg.zoom = null;
+    for (const d of state.docs) for (const pg of d.pages){ pg.zoom = null; pg.sel = null; }
+  }
+  renderAllOverlays();
+}
+// iPad / phones: show the two-finger hint clearly, then fade it to faint; in each mode it goes away once the user has
+// zoomed there (指で選ぶ: the iPad's own zoom; 囲んで追加: the app's zoom, which also scrolls with two fingers)
+const pinchKnown = { review: false, draw: false }; let pinchT = null, pinchShown = '';
+function updatePinchHint(){
+  const h = $('#pinchHint'), m = state.mode;
+  const show = !pinchKnown[m] && !state.final && state.docs.length > 0 && matchMedia('(pointer: coarse)').matches;
+  if (!show){ clearTimeout(pinchT); h.hidden = true; pinchShown = ''; return; }
+  if (pinchShown !== m){
+    $('#pinchText').textContent = m === 'draw' ? '2本指で広げると拡大 ・ 2本指で動かすとスクロール' : '2本指で広げると拡大できます';
+    clearTimeout(pinchT); h.hidden = false; h.classList.remove('faint'); pinchShown = m;
+    pinchT = setTimeout(() => h.classList.add('faint'), 4000);
   }
 }
+// 指で選ぶ: the iPad's own pinch zoom changes the visual viewport
+if (window.visualViewport) visualViewport.addEventListener('resize', () => { if (state.mode === 'review' && visualViewport.scale > 1.15 && !pinchKnown.review){ pinchKnown.review = true; updatePinchHint(); } });
+// When the iPad / phone itself is zoomed in, fixed things stay glued to the unzoomed page and slide off screen.
+// Keep the bottom bar and its hint line at the bottom of what is actually on screen, at their normal size.
+function pinBar(){
+  const vv = window.visualViewport; if (!vv) return;
+  const s = vv.scale, items = [[$('.dock'), matchMedia('(max-width:600px)').matches ? 8 : 14]]; // くろぬり: the hint line is inside the bar
+  for (const [el, gap] of items){
+    if (!el) continue;
+    if (s <= 1.01){ el.style.left = el.style.top = el.style.bottom = el.style.transform = el.style.transformOrigin = ''; continue; }
+    el.style.left = (vv.offsetLeft + vv.width / 2) + 'px';
+    el.style.top = (vv.offsetTop + vv.height - gap / s) + 'px';
+    el.style.bottom = 'auto'; el.style.transformOrigin = '50% 100%';
+    el.style.transform = `translate(-50%, -100%) scale(${1 / s})`;
+  }
+}
+if (window.visualViewport){ visualViewport.addEventListener('resize', pinBar); visualViewport.addEventListener('scroll', pinBar); }
 const selLabel = () => isTouch() ? '指で選ぶ' : 'クリックで選ぶ';
 function dockCap(){
   const c = $('#dockCap'); if (!c) return;
@@ -1909,21 +2057,22 @@ function dockCap(){
   const r = $('#mReview'); r.querySelector('.lbl').textContent = selLabel(); r.title = selLabel();
   r.querySelector('use').setAttribute('href', t ? '#i-tap' : '#i-cursor');
   c.textContent = state.final ? '保存したときの見た目です。「もどる」で直せます'
-    : state.mode === 'draw' ? (t ? '消したいところを、指でなぞって囲んでください' : '消したいところを、マウスでドラッグして囲んでください')
+    : state.mode === 'draw' ? (t ? 'タップすると枠が出ます・角の丸で大きさを合わせる' : 'クリックすると枠が出ます・角の丸で大きさを合わせる')
     : (t ? '枠をタップで、黒塗りの付け外しができます' : '枠をクリックで、黒塗りの付け外しができます');
   $('#mFinal').querySelector('.lbl').textContent = state.final ? 'もどる' : '完成を見る';
+  updatePinchHint();
 }
 function setMode(m){
   state.mode = m;
   $('#mReview').setAttribute('aria-pressed', m === 'review'); $('#mDraw').setAttribute('aria-pressed', m === 'draw');
   if (zan()){
     $('#hint').textContent = m === 'draw'
-      ? '白く消したいところを1本指・ペン・マウスでなぞって囲みます。2本指でつまむと拡大・縮小できます。画面を動かすときは「' + selLabel() + '」に戻してください。'
+      ? '白く消したいところをタップ（クリック）すると枠が出ます。角の丸を動かすと大きさ、枠の中を動かすと位置が変わります。右上の✕で消せます。2本指で動かすとスクロールできます。'
       : '青い点線の枠が白く消される場所です。枠をタップすると外せます。「暫定」スタンプは指で動かせます。「完成を見る」で保存後の見た目を確認できます。';
     applyModeClasses(); dockCap(); return;
   }
   $('#hint').textContent = m === 'draw'
-    ? '消したいところを1本指・ペン・マウスでなぞって囲みます。2本指でつまむと拡大・縮小できます。画面を動かすときは「' + selLabel() + '」に戻してください。'
+    ? '消したいところをタップ（クリック）すると枠が出ます。角の丸を動かすと大きさ、枠の中を動かすと位置が変わります。右上の✕で消せます。なぞって囲むこともできます。2本指で動かすとスクロール、広げると拡大できます。'
     : (isTouch()
       ? '黄色い枠が黒塗りされる場所です。枠をタップすると外せます。点線の枠（読み取った文字）をタップすると黒塗りに追加、長押しするとその行の最後までまとめて黒塗りにできます。'
       : '黄色い枠が黒塗りされる場所です。枠をクリックすると外せます。点線の枠（読み取った文字）をクリックすると黒塗りに追加、文字の上をドラッグでなぞると、なぞった範囲をまとめて黒塗りにできます。');
@@ -1937,6 +2086,8 @@ $('#undo').addEventListener('click', () => {
   if (a.type === 'toggle') a.box.on = !a.box.on;
   if (a.type === 'add') a.page.boxes = a.page.boxes.filter(b => b !== a.box);
   if (a.type === 'addMany') a.page.boxes = a.page.boxes.filter(b => !a.boxes.includes(b));
+  if (a.type === 'edit') Object.assign(a.box, a.prev);
+  if (a.type === 'remove') a.page.boxes.push(a.box);
   renderAllOverlays(); updateCounts();
 });
 let wordsT; $('#words').addEventListener('input', () => { clearTimeout(wordsT); wordsT = setTimeout(detectAll, 400); });
@@ -1958,10 +2109,11 @@ async function addFiles(files, opt = {}){
       requestAnimationFrame(() => { const el = docEl(doc); if (!el) return; const r = el.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * 0.6) el.scrollIntoView({ behavior:'smooth', block:'start' }); });
     }
     try { if (isPdf) await processPdf(doc, file); else await processImage(doc, file); }
-    catch (e){ console.error(e); doc.error = (e && e.message && /[ぁ-ん]/.test(e.message)) ? e.message : 'このファイルは読み込めませんでした。パスワード付きPDFや壊れたファイルでないか確認してください。'; }
+    catch (e){ if (!doc.removed){ console.error(e); doc.error = (e && e.message && /[ぁ-ん]/.test(e.message)) ? e.message : 'このファイルは読み込めませんでした。パスワード付きPDFや壊れたファイルでないか確認してください。';  } }
+    if (doc.removed){ doc.pages.forEach(p => p.url && URL.revokeObjectURL(p.url)); continue; } // removed while loading: don't bring it back
     doc.done = true;
     if (!doc.error && doc.ocr && !doc.warn && doc.pages.reduce((s, p) => s + (p.nChars || 0), 0) < 5)
-      doc.warn = '文字をほとんど読み取れませんでした。手書き・暗い写真・ぼやけた写真は苦手です。「囲んで追加」で消す場所を指定してください。';
+      doc.warn = '文字をほとんど読み取れませんでした。手書き・暗い写真・ぼやけた写真は苦手です。「囲んで追加」を押して、消したい所をタップしてください。';
     detectAll(); renderDoc(doc);
     if (!doc.error && doc.ocr) toast(`読み取った文字には点線の枠が付きます。タップすると${ink()}にできます`);
   }
@@ -1990,13 +2142,14 @@ async function rotateDoc(doc, deg = 90){
 }
 function removeDoc(doc){
   doc.pages.forEach(p => p.url && URL.revokeObjectURL(p.url));
+  doc.removed = true;
   state.docs = state.docs.filter(d => d !== doc);
   const el = docEl(doc); if (el) el.remove();
   state.undo = state.undo.filter(u => !doc.pages.includes(u.page));
   updateCounts(); toast(doc.cam ? `「${doc.name}」を外しました` : `「${doc.name}」を外しました（元のファイルは消えません）`);
 }
 $('#clearAll').addEventListener('click', () => {
-  const n = state.docs.length; [...state.docs].forEach(d => { d.pages.forEach(p => p.url && URL.revokeObjectURL(p.url)); const el = docEl(d); if (el) el.remove(); });
+  const n = state.docs.length; [...state.docs].forEach(d => { d.removed = true; d.pages.forEach(p => p.url && URL.revokeObjectURL(p.url)); const el = docEl(d); if (el) el.remove(); });
   state.docs = []; state.undo = []; updateCounts(); toast(`${n}件の書類を外しました（元のファイルは消えません）`);
 });
 ['#file', '#filePhoto', '#filePdf'].forEach(id => $(id).addEventListener('change', e => { const fs = [...e.target.files]; e.target.value = ''; addFiles(fs); }));
@@ -2010,8 +2163,10 @@ const zadd = $('#zadd');
 zadd.addEventListener('drop', e => addFiles([...e.dataTransfer.files].filter(f => f.type === 'application/pdf' || /\.pdf$/i.test(f.name))));
 docsEl.addEventListener('click', e => {
   const btn = e.target.closest('button[data-act]'); if (!btn) return;
-  const id = +btn.closest('.doc').dataset.doc; const doc = state.docs.find(d => d.id === id); if (!doc) return;
+  const id = +btn.closest('.doc').dataset.doc; const doc = state.docs.find(d => d.id === id);
+  if (!doc){ btn.closest('.doc').remove(); updateCounts(); return; } // a leftover from an earlier removal
   if (btn.dataset.act === 'remove') removeDoc(doc);
+  if (btn.dataset.act === 'big'){ doc.big = !doc.big; renderDoc(doc); applyModeClasses(); toast(doc.big ? '大きく表示しました。指で左右に動かして見られます' : '全体を表示しました'); }
   if (btn.dataset.act === 'save') saveDoc(doc, btn);
   if (btn.dataset.act === 'print') printDocs([doc], btn);
   if (btn.dataset.act === 'rotr') rotateDoc(doc, 90);
@@ -2443,8 +2598,8 @@ $('#sheetCopy').addEventListener('click', async () => {
 });
 
 /* ---------- version & auto-update ---------- */
-const APP_VERSION = '2.1.1';
-const APP_DATE = '2026年12月7日';
+const APP_VERSION = '2.3.5';
+const APP_DATE = '2026年12月8日';
 $('#ver').textContent = `くろぬり（配布版） バージョン ${APP_VERSION}（${APP_DATE}更新）`;
 function newer(a, b){ const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++){ if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; }
 // a fresh address every time, so neither the browser nor the CDN can hand back an old copy
